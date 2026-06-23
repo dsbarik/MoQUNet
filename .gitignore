@@ -1,0 +1,53 @@
+# General
+.DS_Store
+.DS_Store/
+__pycache__/
+.__pycache_/
+.coverage
+.pytest_cache/
+notebooks/
+tests/
+
+# Datasets
+brain_data/
+BraTS-2021/
+ISIC2018_Task1_Training_GroundTruth
+ISIC2018_Task1-2_Training_Input
+ISIC2018_Task1_Training_GroundTruth.zip
+
+# Models / Checkpoints
+checkpoints/
+
+# Environments
+.env
+
+# Reports, Presentations, and Matlab (Contains .tex / .m / .mat)
+report/
+final_pres/
+mid_pres/
+research_paper/
+matlab_code/
+
+# Non-MoQUNet Configs
+configs/mob_unet.yaml
+configs/sep.yaml
+configs/swin.yaml
+configs/unet.yaml
+
+# Non-MoQUNet Classical Models
+src/models/classical/
+
+# Non-MoQUNet Quantum Models
+src/models/quantum/
+
+# Non-MoQUNet Hybrid Models
+src/models/hybrid/hybrid_unet.py
+src/models/hybrid/quantum_heavry_unet_v2.py
+
+# Unused Datasets
+src/data/datasets/image.py
+src/data/datasets/patch.py
+
+# Scripts
+run_night.sh
+*.sh

@@ -1,0 +1,48 @@
+project:
+  name: image_segmenter_ET
+  seed: 0
+  device: mps
+  plot: false
+  average: micro
+
+data:
+  name: multimodal
+  img_dir: ./BraTS-2021
+  gt_dir: ./BraTS-2021
+  img_suffix:
+    - _flair.nii.gz
+    - _t1.nii.gz
+    - _t1ce.nii.gz
+    - _t2.nii.gz
+
+    # - .tiff
+  gt_suffix:
+    - _seg.nii.gz
+    # - .tiff
+  img_size: 256
+  patch_size: 4
+  threshold: 0.03
+  remove_skull: false
+  target_region: ET # Options: WT (Whole Tumor), TC (Tumor Core), ET (Enhancing Tumor)
+  n_images: 1000
+
+model:
+  name: moqunet_multi
+  family: hybrid
+  num_classes: 1
+  n_qubits: 6
+  layers: 5
+
+train:
+  epochs: 30
+  lr: 5e-3
+  batch_size: 8
+  verbose: 10
+  threshold: 0.5
+  test_size: 0.1
+  stride: 16
+  grad_clip: 5.0
+  loss:
+    name: dice_focal
+    dice_weight: 0.3
+    focal_weight: 0.9
